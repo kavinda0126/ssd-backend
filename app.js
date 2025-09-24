@@ -108,6 +108,7 @@ app.use(
       "Content-Type",
       "X-Requested-With",
       "X-CSRF-Token",
+      "headers"
     ],
     maxAge: 86400, // 24 hours
   })
