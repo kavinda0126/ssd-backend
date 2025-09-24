@@ -86,6 +86,7 @@ app.use((req, res, next) => {
 const allowedOrigins = [
   "http://localhost:3000",
   "http://localhost:3001",
+  "https://ssd-frontend-five.vercel.app",
   process.env.FRONTEND_URL,
   process.env.CUSTOMER_FRONTEND_URL,
 ].filter(Boolean); // Remove undefined values
