@@ -1,0 +1,46 @@
+{
+  "name": "neotech-security-tests",
+  "version": "1.0.0",
+  "description": "Security test suite for NeoTech Automotive Center Management System",
+  "scripts": {
+    "test": "node tests/security/runAllTests.js",
+    "test:security": "jest tests/security --verbose",
+    "test:business-logic": "jest tests/security/businessLogicSecurity.test.js",
+    "test:rate-limiting": "jest tests/security/rateLimitingSecurity.test.js",
+    "test:error-handling": "jest tests/security/errorHandlingSecurity.test.js",
+    "test:xss": "jest tests/security/xssSecurity.test.js",
+    "test:integration": "jest tests/security/integrationSecurity.test.js",
+    "test:coverage": "jest tests/security --coverage",
+    "install-test-deps": "npm install --save-dev jest supertest jsdom dompurify winston express-rate-limit"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^6.3.3",
+    "jsdom": "^22.1.0"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "mongoose": "^8.2.1",
+    "jsonwebtoken": "^9.0.2",
+    "dompurify": "^3.2.7",
+    "winston": "^3.11.0",
+    "express-rate-limit": "^7.1.5"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/tests/security/*.test.js"
+    ],
+    "collectCoverageFrom": [
+      "services/**/*.js",
+      "middleware/**/*.js",
+      "utils/**/*.js",
+      "repositories/**/*.js"
+    ],
+    "coverageDirectory": "coverage",
+    "coverageReporters": ["text", "lcov", "html"],
+    "testTimeout": 30000,
+    "verbose": true,
+    "setupFilesAfterEnv": ["<rootDir>/tests/setup.js"]
+  }
+}
